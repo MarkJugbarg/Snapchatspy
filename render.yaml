@@ -2,7 +2,7 @@ services:
   - type: static
     name: snaphack
     plan: free
-    buildCommand: npm run build:static
+    buildCommand: ./build.sh
     publishDirectory: dist
     envVars:
       - key: NODE_ENV
