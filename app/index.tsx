@@ -3,6 +3,8 @@ import { Redirect } from 'expo-router';
 import { View, ActivityIndicator, StyleSheet } from 'react-native';
 import { useAuth } from '@/contexts/AuthContext';
 
+// App entry point - handles authentication routing
+
 export default function Index() {
   const { isAuthenticated, isLoading } = useAuth();
 
