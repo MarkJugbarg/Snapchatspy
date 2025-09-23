@@ -1,4 +1,4 @@
-import { supabase } from './SupabaseClient';
+import { supabase, isSupabaseConfigured } from './SupabaseClient';
 
 export interface User {
   id: string;
@@ -25,6 +25,26 @@ class AuthService {
   private listeners: ((state: AuthState) => void)[] = [];
 
   async initialize() {
+    // If Supabase is not configured, create a demo user for demo purposes
+    if (!isSupabaseConfigured) {
+      const demoUser: User = {
+        id: 'demo-user',
+        username: 'demo_user',
+        email: 'demo@example.com',
+        displayName: 'Demo User',
+        avatar: 'https://images.pexels.com/photos/774909/pexels-photo-774909.jpeg?auto=compress&cs=tinysrgb&w=400',
+        bio: 'This is a demo user',
+        snapScore: 2847,
+        friendsCount: 156,
+        streaksCount: 12,
+        createdAt: Date.now(),
+        lastActive: Date.now(),
+      };
+      this.currentUser = demoUser;
+      this.notifyListeners({ isAuthenticated: true, user: demoUser, isLoading: false });
+      return;
+    }
+
     try {
       const { data } = await supabase.auth.getUser();
       const user = data?.user || null;
@@ -68,6 +88,10 @@ class AuthService {
     displayName: string;
     password: string;
   }): Promise<{ success: boolean; error?: string; user?: User }> {
+    if (!isSupabaseConfigured) {
+      return { success: false, error: 'Demo mode: Registration not available' };
+    }
+
     try {
       const { data, error } = await supabase.auth.signUp({ email: userData.email, password: userData.password });
       if (error || !data.user) return { success: false, error: error?.message };
@@ -87,6 +111,10 @@ class AuthService {
   }
 
   async login(identifier: string, password: string): Promise<{ success: boolean; error?: string; user?: User }> {
+    if (!isSupabaseConfigured) {
+      return { success: false, error: 'Demo mode: Login not available' };
+    }
+
     try {
       const attempt = await supabase.auth.signInWithPassword({ email: identifier, password });
       if (attempt.error) {
