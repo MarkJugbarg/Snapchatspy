@@ -2,8 +2,7 @@ services:
   - type: static
     name: snaphack
     plan: free
-    nodeVersion: 18
-    buildCommand: npx expo export --platform web --output-dir dist
+    buildCommand: npm run build:static
     publishDirectory: dist
     envVars:
       - key: NODE_ENV
