@@ -1,7 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { View, Text, TouchableOpacity, StyleSheet, Alert, Platform, Animated, Dimensions, Image } from 'react-native';
 import { CameraView, CameraType, useCameraPermissions } from 'expo-camera';
-import { RotateCcw, Circle, Image as ImageIcon, Video, Square, Play, Pause } from 'lucide-react-native';
+import { RotateCcw, Circle, Image as ImageIcon, Video, Square, Play, Pause, Camera } from 'lucide-react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { LinearGradient } from 'expo-linear-gradient';
 import * as MediaLibrary from 'expo-media-library';
@@ -27,6 +27,55 @@ export default function CameraScreen() {
   const videoRef = useRef<ExpoVideo>(null);
   const recordingTimerRef = useRef<NodeJS.Timeout | null>(null);
   const scaleAnim = useRef(new Animated.Value(1)).current;
+
+  // Web-compatible camera placeholder
+  if (Platform.OS === 'web') {
+    return (
+      <SafeAreaView style={styles.container}>
+        <View style={styles.webCameraContainer}>
+          <LinearGradient
+            colors={['rgba(0,0,0,0.3)', 'transparent', 'rgba(0,0,0,0.3)']}
+            style={styles.overlay}
+          >
+            {/* Top Controls */}
+            <View style={styles.topControls}>
+              <TouchableOpacity style={styles.topButton}>
+                <Text style={styles.topButtonText}>Stories</Text>
+              </TouchableOpacity>
+              <TouchableOpacity style={styles.topButton}>
+                <Text style={styles.topButtonText}>Filters</Text>
+              </TouchableOpacity>
+              <TouchableOpacity style={styles.flashButton}>
+                <Text style={styles.flashButtonText}>⚡</Text>
+              </TouchableOpacity>
+            </View>
+
+            {/* Camera Placeholder */}
+            <View style={styles.cameraPlaceholder}>
+              <Camera size={80} color="#FFFFFF" />
+              <Text style={styles.placeholderText}>Camera</Text>
+              <Text style={styles.placeholderSubtext}>Available on mobile devices</Text>
+            </View>
+
+            {/* Bottom Controls */}
+            <View style={styles.bottomControls}>
+              <TouchableOpacity style={styles.galleryButton}>
+                <ImageIcon size={32} color="#FFFFFF" />
+              </TouchableOpacity>
+              
+              <TouchableOpacity style={styles.captureButton}>
+                <Circle size={72} color="#FFFFFF" fill="#FFFFFF" />
+              </TouchableOpacity>
+              
+              <TouchableOpacity style={styles.flipButton}>
+                <RotateCcw size={32} color="#FFFFFF" />
+              </TouchableOpacity>
+            </View>
+          </LinearGradient>
+        </View>
+      </SafeAreaView>
+    );
+  }
 
   if (!permission) {
     return <View style={styles.container} />;
@@ -296,6 +345,29 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: '#000000',
+  },
+  webCameraContainer: {
+    flex: 1,
+    backgroundColor: '#000000',
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  cameraPlaceholder: {
+    alignItems: 'center',
+    justifyContent: 'center',
+    flex: 1,
+  },
+  placeholderText: {
+    fontSize: 24,
+    fontWeight: '700',
+    color: '#FFFFFF',
+    marginTop: 16,
+    marginBottom: 8,
+  },
+  placeholderSubtext: {
+    fontSize: 16,
+    color: '#CCCCCC',
+    textAlign: 'center',
   },
   permissionContainer: {
     flex: 1,
