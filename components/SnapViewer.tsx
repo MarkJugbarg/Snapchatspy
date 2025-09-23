@@ -8,6 +8,7 @@ import {
   Image,
   Animated,
   StatusBar,
+  GestureResponderEvent,
 } from 'react-native';
 import { Video } from 'expo-av';
 import { LinearGradient } from 'expo-linear-gradient';
@@ -66,7 +67,7 @@ export default function SnapViewer({
     setProgress(0);
 
     timerRef.current = setInterval(() => {
-      setProgress((prev) => {
+      setProgress((prev: number) => {
         const newProgress = prev + 50; // Update every 50ms
         if (newProgress >= 100) {
           handleSnapComplete();
@@ -103,8 +104,8 @@ export default function SnapViewer({
     }, 500);
   };
 
-  const handleScreenPress = (event: any) => {
-    const { locationX } = event.nativeEvent;
+  const handleScreenPress = (event: GestureResponderEvent) => {
+    const { locationX } = event.nativeEvent as any;
     const screenWidth = width;
     
     if (locationX < screenWidth / 3) {
@@ -177,7 +178,7 @@ export default function SnapViewer({
             shouldPlay={!isPaused}
             isLooping={false}
             resizeMode="cover"
-            onPlaybackStatusUpdate={(status) => {
+            onPlaybackStatusUpdate={(status: any) => {
               if (status.isLoaded && status.didJustFinish) {
                 handleSnapComplete();
               }

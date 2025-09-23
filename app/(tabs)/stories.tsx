@@ -143,8 +143,8 @@ export default function StoriesScreen() {
       setShowStoryViewer(true);
       
       // Mark story as viewed
-      setStories(prevStories => 
-        prevStories.map(s => 
+      setStories((prevStories: Story[]) => 
+        prevStories.map((s: Story) => 
           s.id === story.id ? { ...s, hasViewed: true } : s
         )
       );
@@ -203,7 +203,10 @@ export default function StoriesScreen() {
         initialIndex={0}
         onClose={closeStoryViewer}
         onStoryComplete={(storyId) => {
-          console.log('Story completed:', storyId);
+          if (__DEV__) {
+            // Dev-only logging
+            console.log('Story completed:', storyId);
+          }
         }}
       />
     );
@@ -223,7 +226,7 @@ export default function StoriesScreen() {
         {/* Stories Section */}
         <View style={styles.section}>
           <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.storiesContainer}>
-            {stories.map((story, index) => renderStoryItem(story, index))}
+            {stories.map((story: Story, index: number) => renderStoryItem(story, index))}
           </ScrollView>
         </View>
 
