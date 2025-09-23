@@ -9,7 +9,7 @@ npm install
 
 # Build the static site
 echo "Building static site..."
-npx expo export --platform web --output-dir dist
+expo export --platform web --output-dir dist
 
 echo "Build completed successfully!"
 ls -la dist/

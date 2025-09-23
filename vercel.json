@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "buildCommand": "npm run build:static",
+  "buildCommand": "npm install && expo export --platform web --output-dir dist",
   "outputDirectory": "dist",
   "env": {
     "NODE_ENV": "production"
